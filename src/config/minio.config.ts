@@ -27,6 +27,9 @@ export class MinioConfig {
       if (!exists) {
         await this.minioClient.makeBucket(this.bucketName, 'us-east-1');
       }
+
+      await this.setBucketPublicPolicy();
+
     } catch (error) {
       console.error('Error ensuring bucket exists:', error);
     }
@@ -41,6 +44,33 @@ export class MinioConfig {
   }
 
   getEndpoint(): string {
-    return `http://${this.configService.get<string>('MINIO_ENDPOINT')}:${this.configService.get<number>('MINIO_PORT')}`;
+    const useSSL = this.configService.get<boolean>('MINIO_USE_SSL', false);
+    const protocol = useSSL ? 'https' : 'http';
+    return `${protocol}://${this.configService.get<string>('MINIO_ENDPOINT')}:${this.configService.get<number>('MINIO_PORT')}`;
   }
+
+  async setBucketPublicPolicy() {
+    const policy = {
+      Version: '2012-10-17',
+      Statement: [
+        {
+          Effect: 'Allow',
+          Principal: { AWS: ['*'] },
+          Action: ['s3:GetObject'],
+          Resource: [`arn:aws:s3:::${this.bucketName}/*`],
+        },
+      ],
+    };
+
+    try {
+      await this.minioClient.setBucketPolicy(
+        this.bucketName,
+        JSON.stringify(policy),
+      );
+
+    } catch (error) {
+      console.error('Error setting bucket policy:', error);
+    }
+  }
+
 }

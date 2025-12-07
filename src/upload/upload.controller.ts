@@ -32,9 +32,14 @@ export class UploadController {
       throw new BadRequestException('No file uploaded');
     }
 
-    // Check if file is an image
+    // check if file is an image
     if (!file.mimetype.startsWith('image/')) {
       throw new BadRequestException('File must be an image');
+    }
+
+    // check file's size
+    if (file.size > 5 * 1024 * 1024) {
+      throw new BadRequestException('File size must be less than 5MB');
     }
 
     const jobId = await this.uploadService.uploadImage(file);

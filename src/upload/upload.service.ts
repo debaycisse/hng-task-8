@@ -95,18 +95,18 @@ export class UploadService {
     }
 
     if (job.status === JobStatus.COMPLETED) {
-      const baseUrl = this.minioConfig.getEndpoint();
+      let baseUrl = this.minioConfig.getEndpoint();
       const bucketName = this.minioConfig.getBucketName();
-      const accessBaseUrl = baseUrl.replace('9000', '9001');
+      baseUrl = baseUrl.replace('https', 'http');
 
       return {
         statusCode: HttpStatus.OK,
         id: job.id,
         status: job.status,
-        originalUrl: `${accessBaseUrl}/${bucketName}/${job.originalFilePath}`,
-        resizedUrl: `${accessBaseUrl}/${bucketName}/${job.resizedFilePath}`,
-        compressedUrl: `${accessBaseUrl}/${bucketName}/${job.compressedFilePath}`,
-        thumbnailUrl: `${accessBaseUrl}/${bucketName}/${job.thumbnailFilePath}`,
+        originalUrl: `${baseUrl}/${bucketName}/${job.originalFilePath}`,
+        resizedUrl: `${baseUrl}/${bucketName}/${job.resizedFilePath}`,
+        compressedUrl: `${baseUrl}/${bucketName}/${job.compressedFilePath}`,
+        thumbnailUrl: `${baseUrl}/${bucketName}/${job.thumbnailFilePath}`,
       };
     }
 
@@ -119,7 +119,7 @@ export class UploadService {
     };
   }
 
-  // Called by processor to update job in database
+  // invoked by the processor to update job in database
   async updateJob(jobId: string, data: Partial<ImageJob>) {
     await this.imageJobRepository.update(jobId, data);
   }
