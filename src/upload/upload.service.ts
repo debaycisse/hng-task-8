@@ -1,10 +1,11 @@
-import { Injectable } from '@nestjs/common';
+import { HttpStatus, Injectable } from '@nestjs/common';
 import { InjectQueue } from '@nestjs/bull';
 import { InjectRepository } from '@nestjs/typeorm';
 import type { Queue } from 'bull';
 import { Repository } from 'typeorm';
 import { MinioConfig } from '../config/minio.config';
 import { ImageJob, JobStatus } from './entities/image-job.entity';
+import { stat } from 'fs';
 
 @Injectable()
 export class UploadService {
@@ -63,6 +64,7 @@ export class UploadService {
 
     if (!job) {
       return {
+        statusCode: 404,
         id: jobId,
         status: 'not_found',
         error: 'Job not found',
@@ -70,6 +72,7 @@ export class UploadService {
     }
 
     return {
+      statusCode: HttpStatus.OK,
       id: job.id,
       status: job.status,
       progress: job.progress,
@@ -84,6 +87,7 @@ export class UploadService {
 
     if (!job) {
       return {
+        statusCode: HttpStatus.NOT_FOUND,
         id: jobId,
         status: 'not_found',
         error: 'Job not found',
@@ -96,6 +100,7 @@ export class UploadService {
       const accessBaseUrl = baseUrl.replace('9000', '9001');
 
       return {
+        statusCode: HttpStatus.OK,
         id: job.id,
         status: job.status,
         originalUrl: `${accessBaseUrl}/${bucketName}/${job.originalFilePath}`,
@@ -106,6 +111,7 @@ export class UploadService {
     }
 
     return {
+      statusCode: HttpStatus.OK,
       id: job.id,
       status: job.status,
       progress: job.progress,

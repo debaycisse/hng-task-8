@@ -33,6 +33,7 @@ export function ApiUploadImage() {
       description: 'Image uploaded successfully',
       schema: {
         example: {
+          statusCode: 201,
           id: 'abc-123-def-456',
           status: 'pending',
           message: 'Image uploaded successfully. Processing in background.',
@@ -73,6 +74,7 @@ export function ApiGetUploadStatus() {
           {
             title: 'Processing',
             example: {
+              statusCode: 200,
               id: 'abc-123-def-456',
               status: 'processing',
               progress: 50,
@@ -81,6 +83,7 @@ export function ApiGetUploadStatus() {
           {
             title: 'Completed',
             example: {
+              statusCode: 200,
               id: 'abc-123-def-456',
               status: 'completed',
               progress: 100,
@@ -89,6 +92,7 @@ export function ApiGetUploadStatus() {
           {
             title: 'Failed',
             example: {
+              statusCode: 200,
               id: 'abc-123-def-456',
               status: 'failed',
               progress: 0,
@@ -102,6 +106,7 @@ export function ApiGetUploadStatus() {
       description: 'Job not found',
       schema: {
         example: {
+          statusCode: 404,
           id: 'abc-123-def-456',
           status: 'not_found',
           error: 'Job not found',
@@ -131,6 +136,7 @@ export function ApiGetUploadResult() {
           {
             title: 'Completed Job',
             example: {
+              statusCode: 200,
               id: 'abc-123-def-456',
               status: 'completed',
               originalUrl: 'http://localhost:9001/images/original/abc-123-def-456-image.jpg',
@@ -142,6 +148,7 @@ export function ApiGetUploadResult() {
           {
             title: 'Pending/Processing Job',
             example: {
+              statusCode: 200,
               id: 'abc-123-def-456',
               status: 'processing',
             },
@@ -149,6 +156,7 @@ export function ApiGetUploadResult() {
           {
             title: 'Failed Job',
             example: {
+              statusCode: 200,
               id: 'abc-123-def-456',
               status: 'failed',
               error: 'Image processing failed: Invalid image format',
@@ -162,6 +170,7 @@ export function ApiGetUploadResult() {
       description: 'Job not found',
       schema: {
         example: {
+          statusCode: 404,
           id: 'abc-123-def-456',
           status: 'not_found',
           error: 'Job not found',

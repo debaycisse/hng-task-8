@@ -6,6 +6,8 @@ import {
   UseInterceptors,
   UploadedFile,
   BadRequestException,
+  HttpCode,
+  HttpStatus,
 } from '@nestjs/common';
 import { FileInterceptor } from '@nestjs/platform-express';
 import { UploadService } from './upload.service';
@@ -21,6 +23,7 @@ import {
 export class UploadController {
   constructor(private uploadService: UploadService) {}
 
+  @HttpCode(HttpStatus.CREATED)
   @Post()
   @UseInterceptors(FileInterceptor('file'))
   @ApiUploadImage()
@@ -37,6 +40,7 @@ export class UploadController {
     const jobId = await this.uploadService.uploadImage(file);
 
     return {
+      statusCode: HttpStatus.CREATED,
       id: jobId,
       status: 'pending',
       message: 'Image uploaded successfully. Processing in background.',
@@ -49,6 +53,7 @@ export class UploadController {
     return this.uploadService.getJobStatus(id);
   }
 
+  @HttpCode(HttpStatus.OK)
   @Get(':id/result')
   @ApiGetUploadResult()
   async getResult(@Param('id') id: string) {
