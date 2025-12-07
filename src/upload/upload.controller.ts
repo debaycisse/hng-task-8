@@ -34,9 +34,6 @@ export class UploadController {
       throw new BadRequestException('File must be an image');
     }
 
-    console.log('file passes image type tests');
-    
-
     const jobId = await this.uploadService.uploadImage(file);
 
     return {

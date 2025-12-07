@@ -133,10 +133,10 @@ export function ApiGetUploadResult() {
             example: {
               id: 'abc-123-def-456',
               status: 'completed',
-              originalUrl: 'http://localhost:9000/images/original/abc-123-def-456-image.jpg',
-              resizedUrl: 'http://localhost:9000/images/resized/abc-123-def-456-resized.jpg',
-              compressedUrl: 'http://localhost:9000/images/compressed/abc-123-def-456-compressed.jpg',
-              thumbnailUrl: 'http://localhost:9000/images/thumbnails/abc-123-def-456-thumb.jpg',
+              originalUrl: 'http://localhost:9001/images/original/abc-123-def-456-image.jpg',
+              resizedUrl: 'http://localhost:9001/images/resized/abc-123-def-456-resized.jpg',
+              compressedUrl: 'http://localhost:9001/images/compressed/abc-123-def-456-compressed.jpg',
+              thumbnailUrl: 'http://localhost:9001/images/thumbnails/abc-123-def-456-thumb.jpg',
             },
           },
           {

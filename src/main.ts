@@ -2,6 +2,7 @@ import { NestFactory } from '@nestjs/core';
 import { SwaggerModule, DocumentBuilder } from '@nestjs/swagger';
 import { ConfigService } from '@nestjs/config';
 import { AppModule } from './app.module';
+import { AllExceptionsFilter } from './filters/http-exception.filter';
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
@@ -9,7 +10,10 @@ async function bootstrap() {
   const configService = app.get(ConfigService);
   const port = configService.get<number>('PORT', 3000);
 
-  // Swagger Configuration
+  // apply global exception filter
+  app.useGlobalFilters(new AllExceptionsFilter());
+
+  // swagger configuration
   const config = new DocumentBuilder()
     .setTitle('Image Processing API')
     .setDescription('Upload and process images with background workers. Supports resize, compress, and thumbnail generation.')

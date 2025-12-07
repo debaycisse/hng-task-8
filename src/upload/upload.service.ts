@@ -93,14 +93,15 @@ export class UploadService {
     if (job.status === JobStatus.COMPLETED) {
       const baseUrl = this.minioConfig.getEndpoint();
       const bucketName = this.minioConfig.getBucketName();
+      const accessBaseUrl = baseUrl.replace('9000', '9001');
 
       return {
         id: job.id,
         status: job.status,
-        originalUrl: `${baseUrl}/${bucketName}/${job.originalFilePath}`,
-        resizedUrl: `${baseUrl}/${bucketName}/${job.resizedFilePath}`,
-        compressedUrl: `${baseUrl}/${bucketName}/${job.compressedFilePath}`,
-        thumbnailUrl: `${baseUrl}/${bucketName}/${job.thumbnailFilePath}`,
+        originalUrl: `${accessBaseUrl}/${bucketName}/${job.originalFilePath}`,
+        resizedUrl: `${accessBaseUrl}/${bucketName}/${job.resizedFilePath}`,
+        compressedUrl: `${accessBaseUrl}/${bucketName}/${job.compressedFilePath}`,
+        thumbnailUrl: `${accessBaseUrl}/${bucketName}/${job.thumbnailFilePath}`,
       };
     }
 
